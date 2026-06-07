@@ -1,0 +1,63 @@
+---
+title: "Research Discussion Assignment 1"
+author: "Jayden Jiang"
+date: "2026-06-07"
+output:
+  html_document:
+    df_print: paged
+---
+
+## Introduction
+
+For this research discussion, I chose YouTube as an example of a commercial recommender system. YouTube recommends videos to users based on their viewing behavior, search history, subscriptions, likes, dislikes, and engagement patterns. From a business perspective, the goal of the system is to keep users engaged by suggesting videos that are relevant, interesting, and likely to be watched.
+
+## Business Perspective
+
+YouTube’s recommender system helps users discover videos without needing to search manually. This is important because YouTube has a very large amount of content, and most users would not be able to find relevant videos on their own. The recommendation system benefits users by saving time and benefits YouTube by increasing watch time, engagement, and advertising opportunities.
+
+## How the Recommender System Works
+
+YouTube likely uses a hybrid recommender system. It combines content-based filtering and collaborative filtering. Content-based filtering recommends videos similar to videos a user has watched before. For example, if a user often watches data science tutorials, the system may recommend more videos about Python, R, machine learning, or statistics.
+
+Collaborative filtering uses patterns from similar users. For example, if many users who watched one machine learning video also watched another related video, YouTube may recommend that second video to similar users. In addition, YouTube uses engagement signals such as watch time, clicks, likes, comments, and whether users skip or complete a video.
+
+## Recommendation Workflow
+
+| Step | Input or Signal | How YouTube May Use It |
+|---|---|---|
+| 1 | Watch history | Identifies topics the user has recently watched |
+| 2 | Search history | Captures active user interests |
+| 3 | Likes, dislikes, comments | Measures engagement and preference |
+| 4 | Similar users | Finds videos watched by users with similar behavior |
+| 5 | Video metadata | Uses title, description, tags, category, and topic |
+| 6 | Final ranking | Selects videos most likely to be clicked or watched |
+
+## User Experience
+
+Overall, I think YouTube’s recommender system usually provides a good experience. The recommendations are often related to my interests and can help me discover useful videos. For example, if I watch several videos about data science or technology, YouTube quickly starts recommending similar educational content.
+
+However, the recommendations can sometimes become repetitive. If I watch one video on a topic only once, YouTube may continue recommending many videos from that same category even if I am no longer interested. This can make the system feel too aggressive or too dependent on recent behavior.
+
+## Off-Target Recommendations
+
+One weakness of YouTube recommendations is that they may overemphasize engagement. Videos with strong emotional reactions, clickbait titles, or controversial content may receive more attention because users are more likely to click or comment. This can cause the system to recommend content that is engaging but not always high quality.
+
+Another issue is the filter bubble effect. If the system keeps recommending similar content, users may see fewer diverse viewpoints or fewer new topics. A better recommender system should balance personalization with variety.
+
+## Attacks on Recommender Systems
+
+Recommender systems can also be manipulated. A similar example is review bombing, where many users coordinate to give very low or very high ratings to influence public perception. This can happen on movie rating platforms such as IMDb or Rotten Tomatoes. If enough users intentionally rate a movie poorly before watching it, the rating system may no longer reflect true audience quality.
+
+For YouTube, a similar attack could involve coordinated groups liking, disliking, commenting, or repeatedly watching certain videos to manipulate the algorithm. Bots or fake accounts could also be used to artificially increase engagement. This could cause low-quality or misleading content to be recommended more often.
+
+## Prevention Strategies
+
+To prevent this type of abuse, recommender systems should detect unusual behavior patterns. For example, the system could monitor sudden rating spikes, repeated activity from newly created accounts, bot-like behavior, and large groups of accounts taking the same action within a short period of time.
+
+The system should also weigh trusted user activity more heavily than suspicious activity. For example, ratings from long-term active users could be weighted more than ratings from newly created accounts. Platforms could also limit the impact of ratings before a movie is released or before a user has actually watched the content.
+
+Another prevention strategy is to combine ratings with other signals. Instead of relying only on likes or scores, the system can also consider watch time, user history, verified viewing behavior, and content quality signals. This makes it harder for one coordinated attack to fully control the recommendation results.
+
+## Conclusion
+
+YouTube is a strong example of a commercial recommender system because it uses multiple signals to personalize content. The system usually provides useful recommendations, but it can also become repetitive or overly focused on engagement. Recommender systems are also vulnerable to manipulation, such as coordinated rating attacks or artificial engagement. To improve trust, platforms should use abuse detection, verified behavior, account credibility, and multiple recommendation signals.
