@@ -1,0 +1,82 @@
+---
+title: "Research Discussion Assignment 2"
+author: "Jayden Jiang"
+date: "July 09, 2026"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+## Talk Information
+
+**Title:** *Music Recommendations at Scale with Spark*
+**Speaker:** Christopher Johnson, Spotify
+**Video:** [Music Recommendations at Scale with Spark](https://www.youtube.com/watch?v=3LBgiFch4_g)
+
+## Overview
+
+The talk has two main parts. The first half explains Spotify’s recommendation model, including implicit feedback, matrix factorization, and ALS. The second half focuses on the engineering challenges of running the model on Spotify’s large dataset with Spark. I expected the talk to focus mostly on math, so I was surprised that so much of it was about the system and infrastructure needed to make the model work in practice.
+
+If I had to choose one main idea from the talk, it would be that a recommender system can work well in theory but still fail if it cannot run on the full dataset. Before this talk, I had not thought much about how closely the model and the computer system need to work together.
+
+## Collaborative Filtering and ALS
+
+One thing that stood out to me is that Spotify does not use explicit ratings, such as a 1-to-5-star system. Instead, it uses implicit feedback, such as whether a person streamed a song and how many times they played it. This may seem like a small difference, but it changes how the model works. If a user never played a song, it could mean the user does not like it, or it could simply mean the user never discovered it. Since the model cannot know the reason, it does not treat every missing interaction as a negative. Instead, it separates the idea of preference from the idea of confidence.
+
+The preference is just binary:
+
+$$
+p_{ui} =
+\begin{cases}
+1, & \text{if user } u \text{ listened to item } i, \\
+0, & \text{otherwise.}
+\end{cases}
+$$
+
+and then confidence scales up with how many times the song was played:
+
+$$
+c_{ui} = 1 + \alpha r_{ui},
+$$
+
+where $r_{ui}$ is the play count and $\alpha$ controls how much repeat listens matter. I liked this formulation more than I expected to. It feels like a pretty reasonable way to handle the fact that the user-item matrix is mostly empty, since most users obviously haven't heard most songs.
+
+From there they do matrix factorization, representing each user and song as a vector of latent factors, and predicting preference as basically a dot product:
+
+$$
+\hat{p}_{ui} = x_u^T y_i.
+$$
+
+The factors aren't labeled with anything like genre or tempo. They're just whatever patterns the model finds useful for explaining listening behavior, which I guess makes sense but also makes them kind of hard to interpret if you wanted to know *why* the model recommended something.
+
+To actually solve for these factors they use alternating least squares, or ALS. It fixes the item vectors and solves for user vectors, then fixes those and solves for item vectors, going back and forth for several rounds. I'd seen ALS described as just a recommendation algorithm before, but this talk reframed it for me as also being a data movement problem, since every iteration means shipping around big user and item vectors again.
+
+## Scaling the Model with Spark
+
+I was more interested in this part than I expected. I know the math side a little better, so the engineering problems felt newer to me.
+
+Spotify had been running the model with Hadoop, but the main problem was input and output. Since ALS is an iterative algorithm, the system has to repeatedly write data to disk and read it back during each round. That creates a lot of extra processing time.
+
+Spark helps because it can keep some data in memory instead of reading from disk every time. However, the talk showed that simply switching to Spark does not automatically solve the scaling problem. Spotify still had to decide how to broadcast, partition, and shuffle the data efficiently. Their first approach sent too much factor data to every worker, so it could not scale well.
+
+They later used strategies called full-gridify and half-gridify, which divided the data into partitions instead of sending everything everywhere. Half-gridify was the fastest because it kept the ratings cached and avoided another shuffle after joining item vectors to the correct partitions. The downside was that each partition might need to hold many item vectors in memory. This created a tradeoff between reducing network traffic and increasing memory use.
+
+The performance results were impressive. On a dataset with about 4 million users, 500,000 artists, and 40 latent factors, Hadoop took about 10 hours. Spark full-gridify took about 3.5 hours, while Spark half-gridify took about 1.5 hours.
+
+Even with the faster results, Spotify’s full dataset was much larger, with about 40 million users and 20 million songs. At the time of the talk, the team still could not finish the full Spark run. That surprised me because I thought the big speed improvement meant they were almost done, but the full dataset was still much harder to handle.
+
+The speaker also mentioned serialization and executor failures. These issues helped me understand that a model can be mathematically correct but still fail in production because of memory limits, data movement, or system reliability.
+
+## My Takeaways
+
+The preference and confidence idea is probably what I will remember most. It seems simple, but it makes a lot of sense for music data because a missing stream does not automatically mean someone dislikes a song.
+
+I also liked the gridify example, even though I do not think I fully understand every step yet. The main idea was clear: reducing shuffling can help performance, but then memory becomes a bigger issue. Fixing one problem can create another one.
+
+Overall, I expected the talk to be mostly about ALS and recommendation math. Instead, a lot of it was about making the model actually run. That was probably the most useful part for me.
+
+## References
+
+Johnson, C. 2014. *Music Recommendations at Scale with Spark.* Conference presentation, Spark Summit. https://www.youtube.com/watch?v=3LBgiFch4_g
+
+Hu, Y., Koren, Y., and Volinsky, C. 2008. Collaborative filtering for implicit feedback datasets. In *Proceedings of the 2008 IEEE International Conference on Data Mining*, pp. 263 to 272.
