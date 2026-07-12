@@ -1,0 +1,46 @@
+---
+title: "Research Discussion Assignment 4"
+author: "Jayden Jiang"
+date: "July 12, 2026"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+## What the Articles Are Saying
+
+Zeynep Tufekci's piece on YouTube says the recommendation algorithm tends to push viewers toward more extreme content over time. This isn't because anyone designed it to radicalize people. It happens because extreme content tends to keep people watching longer. Since watch time is what the algorithm is trying to maximize, it naturally moves toward whatever keeps someone engaged, which often means showing more intense versions of whatever they started watching.
+
+Renee DiResta's article makes a similar point but calls it a filter bubble. Once a system learns what a person likes to click on, it keeps narrowing what it shows them, which can slowly cut them off from other viewpoints without them realizing it. She says a better system would mix in some variety on purpose, instead of only showing what a person is most likely to click.
+
+The Krishnan, Patel, Franklin, and Goldberg paper looks at a different kind of bias. Instead of radicalization, they study how seeing other people's ratings can change a person's own rating. If someone sees that most people rated something highly, they might rate it higher too, even if that's not really how they feel. Their paper offers a way to detect and correct for this kind of bias, so the ratings a recommender system learns from better reflect what people actually think.
+
+## How These Problems Could Be Addressed
+
+One idea that shows up in all three articles is that engagement shouldn't be the only thing a recommender system tries to maximize. If watch time or clicks is the only goal, the system will naturally drift toward whatever keeps people hooked, even if that content is misleading or extreme. Adding other goals, like diversity or accuracy, could help balance this out, even if it means slightly lower engagement.
+
+DiResta's idea of mixing in different viewpoints on purpose seems like a reasonable way to reduce filter bubbles. This would mean the system sometimes shows content a person is less likely to click on, just to keep their feed from narrowing too much. It might lower engagement in the short term, but it could help prevent the slow drift toward more extreme content that Tufekci describes.
+
+For the rating bias problem in the Krishnan et al. paper, one simple fix would be to collect a person's rating before showing them how others rated the same item. This way, the platform can still show social proof afterward, but the original data used to train the recommender system doesn't get skewed by it. Their method for detecting and correcting this kind of bias also seems like something that could be applied afterward, without needing to change the interface at all.
+
+Transparency also matters across all three readings. If users could see why something was recommended to them, they might notice sooner when they're being pushed toward more extreme content, and they'd have a better sense of when to trust or question a recommendation.
+
+## My Takeaways
+
+Before reading these articles, I mostly thought recommender system bias came from unrepresentative training data. These readings showed me that the goal the system is optimizing for can be a problem too, even with clean data. Optimizing purely for engagement can still lead to bad outcomes.
+
+I also hadn't thought about how something as small as showing other people's ratings first could distort the data a model learns from. It seems like a minor design choice, but the Krishnan et al. paper shows it can noticeably affect the ratings collected.
+
+Overall, my main takeaway is that reducing harm in these systems isn't just about the algorithm. It also depends on choices like what metric to optimize for, how much diversity to add on purpose, and how the interface collects data from users in the first place.
+
+## References
+
+DiResta, R. (2018). *Up Next: A Better Recommendation System*. WIRED.  
+<https://www.wired.com/story/creating-ethical-recommendation-engines/>
+
+Krishnan, S., Patel, J., Franklin, M. J., & Goldberg, K. (2014).  
+*A Methodology for Learning, Analyzing, and Mitigating Social Influence Bias in Recommender Systems*. Proceedings of the ACM Conference on Recommender Systems.  
+<https://doi.org/10.1145/2645710.2645740>
+
+Tufekci, Z. (2018). *YouTube, the Great Radicalizer*. The New York Times.  
+<https://www.nytimes.com/2018/03/10/opinion/sunday/youtube-politics-radical.html>
