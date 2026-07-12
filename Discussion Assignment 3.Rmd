@@ -1,0 +1,65 @@
+---
+title: "Research Discussion Assignment 3"
+author: "Jayden Jiang"
+date: "2026-07-10"
+output:
+  pdf_document: default
+  html_document:
+    df_print: paged
+---
+
+## Overview
+
+Recommender systems are designed to predict what users may want to see, buy, watch, or join. However, these systems learn from past behavior. If the historical data contains human bias, the recommendations can repeat that bias and sometimes make it stronger.
+
+In my opinion, recommender systems can either reinforce unfair treatment or help reduce it. The result depends on the data, the goal of the model, and how carefully the system is tested and monitored.
+
+## How Recommender Systems Reinforce Human Bias
+
+A recommender system does not understand whether a pattern is fair or unfair. It only learns which patterns help it predict user behavior. For example, the model may learn that one group of users clicks on certain items more often than another group. It may then show those items mainly to the first group, even when the difference comes from unequal exposure rather than real preference.
+
+Evan Estola's presentation gives a useful example from Meetup. More men than women had joined technology meetups. A recommendation system could use that pattern to show more technology events to men and fewer to women. Over time, women would have fewer chances to discover those events, which could make the original gap even larger.
+
+This creates a feedback loop. The system recommends an item, the user interacts with it, and that interaction becomes new training data. The model then sees its earlier recommendation as proof that it made the right choice. Popular items can receive more and more attention, while less popular items may never receive enough exposure to be evaluated fairly.
+
+The Meetup example shows why human judgment is still important. The company had to decide that maximizing clicks or attendance was not the only goal. The team also needed to consider whether the recommendation process could unfairly limit opportunities for certain users.
+
+## How the Techniques from This Course Can Help or Hurt
+
+Collaborative filtering recommends items by finding patterns among users and items. This method can be useful, but it can also repeat existing social patterns. When past behavior is unequal, similar-user recommendations may continue that inequality.
+
+Implicit feedback creates another concern. Clicks, purchases, streams, and viewing time do not always show what a person truly prefers. A user may not click an item because it was never shown to them. The position of an item, its popularity, and earlier recommendations can all affect the interaction data. Therefore, a missing interaction should not automatically be treated as dislike.
+
+Matrix factorization may also learn hidden relationships that are difficult to explain. Its latent factors summarize many patterns in the data, but those factors do not have clear labels. A factor could indirectly represent location, income, gender, or another sensitive characteristic through related variables.
+
+This connects to the paper by Hardt, Price, and Srebro. The authors explain that simply removing a protected attribute does not guarantee fairness because other variables may contain similar information. They also propose evaluating fairness by comparing model outcomes across groups. One example is equal opportunity, which checks whether qualified people from different groups have a similar chance of receiving a positive result.
+
+Although recommender systems can reinforce bias, the same technology can also help reduce it. A company can compare recommendation exposure across groups, test whether certain users receive fewer useful choices, and monitor whether the gap changes over time. The system can also include diversity rules, fairness constraints, or re-ranking methods instead of focusing only on accuracy or engagement.
+
+## Unethical Targeting and Customer Segmentation
+
+Customer segmentation is not always unethical. Companies often group customers to provide more relevant products or services. The problem begins when the system uses sensitive information, or a close substitute for sensitive information, to treat people unfairly.
+
+Rishabh Jain's article discusses examples such as Staples showing different online prices based on a visitor's estimated location. This is not exactly a recommender system, but it uses the same general idea: collect information about a user, place the user into a group, and decide what that user will see. Location-based decisions can also be related to income or neighborhood characteristics, so they may create unequal outcomes.
+
+Targeting can become more serious when recommendations affect jobs, housing, education, credit, healthcare, or political information. A system may hide an opportunity from a group without directly rejecting anyone. Users may never know that they were excluded because they only see the items selected for them.
+
+Estola also discusses the importance of deciding which signals should not be used. A model may be able to infer political, religious, or other sensitive interests, but a company still has to decide whether using those signals is appropriate. The algorithm cannot make that ethical decision by itself.
+
+## Takeaways
+
+The main idea I learned from these resources is that recommender systems are not neutral. They reflect the data and goals chosen by the people who build them. If the only goal is to increase clicks, sales, or engagement, the system may strengthen unfair patterns without anyone directly intending to discriminate.
+
+At the same time, recommender systems can be tested more consistently than individual human decisions. Companies can measure exposure, compare outcomes across groups, and adjust the model when unfair differences appear. However, fairness must be part of the system from the beginning and must continue to be monitored after the model is launched.
+
+Overall, I think recommender systems are more likely to reinforce bias when fairness is ignored. They can help prevent unethical targeting, but only when people set clear limits, measure the results, and take responsibility for how the recommendations affect different groups.
+
+## References
+
+Estola, E. (2016). *When Recommendation Systems Go Bad* [Conference presentation]. MLconf SEA 2016.  
+https://www.youtube.com/watch?v=MqoRzNhrTnQ
+
+Jain, R. (2016). *When Recommendation Systems Go Bad* [Course resource].
+
+Hardt, M., Price, E., & Srebro, N. (2016). Equality of opportunity in supervised learning. *Advances in Neural Information Processing Systems, 29*, 3315--3323.  
+https://papers.neurips.cc/paper/6374-equality-of-opportunity-in-supervised-learning.pdf
